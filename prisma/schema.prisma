@@ -1,0 +1,43 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Session {
+  id          String    @id
+  shop        String
+  state       String
+  isOnline    Boolean   @default(false)
+  scope       String?
+  expires     DateTime?
+  accessToken String
+  userId      BigInt?
+}
+
+model GenerateProcess {
+  id                String   @id
+  storename         String
+  product_id        String
+  selected_image_id String
+  operation_id      String
+  status            String
+  image_url         Json
+  createdAt         DateTime @default(now())
+}
+
+model PurchasePlan {
+  id                  String @id
+  store_url           String
+  purchase_plan       String
+  max_limit           String
+  api_usage_count     String
+  purchase_date       DateTime
+  charge_id           String 
+}

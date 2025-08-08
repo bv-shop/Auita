@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+name = "aiuta-dev"
+client_id = "f4338b70cbcf49d2a447ce84742f4ca6"
+application_url = "https://monaco-enjoy-trainers-norfolk.trycloudflare.com"
+embedded = true
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "write_products"
+
+[auth]
+redirect_urls = [
+  "https://monaco-enjoy-trainers-norfolk.trycloudflare.com/auth/callback",
+  "https://monaco-enjoy-trainers-norfolk.trycloudflare.com/auth/shopify/callback",
+  "https://monaco-enjoy-trainers-norfolk.trycloudflare.com/api/auth/callback",
+  "https://monaco-enjoy-trainers-norfolk.trycloudflare.com/.shopify/graphiql/auth/callback"
+]
+
+[webhooks]
+api_version = "2023-10"
+
+[pos]
+embedded = false
+
+[build]
+automatically_update_urls_on_dev = true
+dev_store_url = "pv-tests.myshopify.com"

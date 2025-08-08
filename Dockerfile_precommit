@@ -1,0 +1,12 @@
+FROM us-central1-docker.pkg.dev/aiuta-dev/ci-public/node:18.19-alpine3.18@sha256:c0a5f02df6e631b75ee3037bd4389ac1f91e591c5c1e30a0007a7d0babcd4cd3
+
+EXPOSE 8080
+WORKDIR /app
+
+ADD package.json /app/package.json
+ADD package-lock.json /app/package-lock.json
+# https://snyk.io/blog/10-best-practices-to-containerize-nodejs-web-applications-with-docker/
+RUN npm ci
+COPY . .
+RUN npm run build
+RUN npm run lint
